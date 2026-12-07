@@ -1,0 +1,21 @@
+# Secrets: copy the .example files and fill them in
+.env
+.env.local
+deploy/milvus/user.yaml
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Node
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Policy PDFs for the knowledge base
+agent-service/data/raw/**/*.pdf
+
+# IDE
+.idea/
+.vscode/
