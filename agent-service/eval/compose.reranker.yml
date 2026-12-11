@@ -1,0 +1,24 @@
+# Local cross-encoder for the evaluation's free reranker (Hugging Face
+# Text Embeddings Inference). Milvus calls it as the "tei" rerank provider.
+# Start it next to the stack in deploy/docker-compose.yml:
+#   docker compose -f deploy/docker-compose.yml -f agent-service/eval/compose.reranker.yml up -d tei
+services:
+  tei:
+    image: ghcr.io/huggingface/text-embeddings-inference:cpu-1.10
+    container_name: hm-tei
+    # TEI starts one tokenizer per CPU core and warms up with 16,384-token
+    # batches; with the defaults it used over 4.7 GB. Child chunks are under
+    # 1,000 tokens, so 2,048-token batches are enough.
+    command: >-
+      --model-id Alibaba-NLP/gte-multilingual-reranker-base
+      --max-batch-tokens 2048 --tokenization-workers 2
+    mem_limit: 3g
+    ports:
+      - "8089:80"
+    volumes:
+      - tei_data:/data
+    networks:
+      - insurance-net
+
+volumes:
+  tei_data:

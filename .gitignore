@@ -13,8 +13,9 @@ node_modules/
 dist/
 *.tsbuildinfo
 
-# Policy PDFs for the knowledge base
+# Policy PDFs for the knowledge base, and Markdown parsed from them
 agent-service/data/raw/**/*.pdf
+agent-service/data/processed/
 
 # IDE
 .idea/
